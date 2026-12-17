@@ -178,7 +178,8 @@ data-pilot-DIO
 │   ├── __init__.py
 │   ├── test_analise.py   # Testes de análise
 │   └── test_dataset_generator.py  # Teste de geração
-├── data/transacoes.csv        # Dataset da aula
+├── data/
+    └── transacoes.csv        # Dataset da aula
 ├── iniciar.sh            # Inicialização Linux/macOS
 ├── iniciar.bat           # Inicialização Windows
 ├── requirements.txt      # Dependências Python
