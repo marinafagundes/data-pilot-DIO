@@ -16,7 +16,7 @@ uploaded_file = st.file_uploader("CSV no formato da aula", type="csv")
 content = (
     uploaded_file.getvalue()
     if uploaded_file
-    else Path(__file__).with_name("transacoes.csv").read_bytes()
+    else (Path(__file__).parent / "data" / "transacoes.csv").read_bytes()
 )
 try:
     df = clean_data(pd.read_csv(io.BytesIO(content)))
@@ -27,10 +27,11 @@ except (ValueError, KeyError, AttributeError, pd.errors.ParserError) as e:
     st.stop()
 
 summary = summarize(df)
-transactions_column, volume_column, average_column = st.columns(3)
+transactions_column, volume_column, average_column, revenue_column = st.columns(4)
 transactions_column.metric("Transações", summary["transacoes"])
 volume_column.metric("Volume (R$)", f"{summary['volume_brl']:,.2f}")
 average_column.metric("Ticket médio (R$)", f"{summary['ticket_medio_brl']:,.2f}")
+revenue_column.metric("Receita média por cliente (R$)", f"{summary['receita_media_cliente_brl']:,.2f}")
 for fig in create_charts(df):
     st.plotly_chart(fig, width="stretch")
 
